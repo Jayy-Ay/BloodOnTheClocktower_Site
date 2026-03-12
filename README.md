@@ -18,7 +18,7 @@ A digital grimoire helper for Blood on the Clocktower storytellers. Run your ent
 
 ### Installation
 
-```bash
+```basho
 # Install dependencies
 npm install
 
