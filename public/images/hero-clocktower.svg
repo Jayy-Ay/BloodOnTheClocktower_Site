@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 480" width="1440" height="480" role="img" aria-label="Gothic clocktower at night">
+  <title>Gothic Clocktower</title>
+  <defs>
+    <!-- Sky gradient (dark navy to near-black) -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#010106"/>
+      <stop offset="40%"  stop-color="#07071a"/>
+      <stop offset="100%" stop-color="#10102a"/>
+    </linearGradient>
+    <!-- Moon radial gradient -->
+    <radialGradient id="moonGrad" cx="45%" cy="40%" r="55%">
+      <stop offset="0%"   stop-color="#fff9ee"/>
+      <stop offset="55%"  stop-color="#f0d990"/>
+      <stop offset="100%" stop-color="#c8961e"/>
+    </radialGradient>
+    <!-- Moon outer glow -->
+    <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#d4af37" stop-opacity="0.18"/>
+      <stop offset="50%"  stop-color="#d4af37" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Window amber glow -->
+    <radialGradient id="winGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#d4af37" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Bottom mist fade (matches page background) -->
+    <linearGradient id="mistFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#10102a" stop-opacity="0"/>
+      <stop offset="70%"  stop-color="#0d0d1a" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d0d1a" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- === SKY === -->
+  <rect width="1440" height="480" fill="url(#skyGrad)"/>
+
+  <!-- === STARS === -->
+  <!-- Dim background stars -->
+  <g fill="white" opacity="0.45">
+    <circle cx="28"   cy="22"  r="0.7"/>
+    <circle cx="72"   cy="58"  r="0.6"/>
+    <circle cx="135"  cy="18"  r="0.8"/>
+    <circle cx="185"  cy="70"  r="0.6"/>
+    <circle cx="210"  cy="38"  r="0.7"/>
+    <circle cx="275"  cy="90"  r="0.5"/>
+    <circle cx="330"  cy="28"  r="0.8"/>
+    <circle cx="365"  cy="62"  r="0.6"/>
+    <circle cx="415"  cy="14"  r="0.7"/>
+    <circle cx="455"  cy="82"  r="0.5"/>
+    <circle cx="60"   cy="115" r="0.6"/>
+    <circle cx="145"  cy="105" r="0.7"/>
+    <circle cx="255"  cy="135" r="0.5"/>
+    <circle cx="310"  cy="115" r="0.6"/>
+    <circle cx="390"  cy="140" r="0.5"/>
+    <circle cx="440"  cy="120" r="0.7"/>
+    <circle cx="100"  cy="175" r="0.5"/>
+    <circle cx="200"  cy="190" r="0.6"/>
+    <circle cx="285"  cy="165" r="0.5"/>
+    <!-- Right side -->
+    <circle cx="995"  cy="22"  r="0.7"/>
+    <circle cx="1055" cy="48"  r="0.6"/>
+    <circle cx="1100" cy="18"  r="0.8"/>
+    <circle cx="1145" cy="68"  r="0.6"/>
+    <circle cx="1200" cy="30"  r="0.7"/>
+    <circle cx="1250" cy="80"  r="0.5"/>
+    <circle cx="1300" cy="22"  r="0.8"/>
+    <circle cx="1355" cy="55"  r="0.6"/>
+    <circle cx="1395" cy="12"  r="0.7"/>
+    <circle cx="1430" cy="85"  r="0.5"/>
+    <circle cx="1020" cy="110" r="0.6"/>
+    <circle cx="1075" cy="100" r="0.7"/>
+    <circle cx="1130" cy="130" r="0.5"/>
+    <circle cx="1185" cy="110" r="0.6"/>
+    <circle cx="1265" cy="135" r="0.5"/>
+    <circle cx="1330" cy="120" r="0.7"/>
+    <circle cx="1370" cy="165" r="0.5"/>
+    <circle cx="1000" cy="170" r="0.6"/>
+    <circle cx="1090" cy="180" r="0.5"/>
+    <!-- Middle/upper area away from moon -->
+    <circle cx="480"  cy="30"  r="0.6"/>
+    <circle cx="510"  cy="65"  r="0.5"/>
+    <circle cx="930"  cy="28"  r="0.7"/>
+    <circle cx="960"  cy="70"  r="0.5"/>
+  </g>
+  <!-- Brighter stars -->
+  <g fill="white" opacity="0.85">
+    <circle cx="42"   cy="42"  r="1.3"/>
+    <circle cx="160"  cy="30"  r="1.1"/>
+    <circle cx="295"  cy="52"  r="1.2"/>
+    <circle cx="445"  cy="26"  r="1.3"/>
+    <circle cx="118"  cy="145" r="1.0"/>
+    <circle cx="348"  cy="80"  r="1.1"/>
+    <circle cx="220"  cy="55"  r="1.2"/>
+    <!-- Right side -->
+    <circle cx="1100" cy="42"  r="1.2"/>
+    <circle cx="1280" cy="30"  r="1.1"/>
+    <circle cx="1195" cy="55"  r="1.3"/>
+    <circle cx="1410" cy="22"  r="1.2"/>
+    <circle cx="1330" cy="100" r="1.0"/>
+    <circle cx="1060" cy="160" r="1.1"/>
+    <circle cx="960"  cy="45"  r="1.2"/>
+  </g>
+  <!-- Twinkle stars (slightly larger) -->
+  <g fill="#fffce8" opacity="0.95">
+    <circle cx="88"   cy="55"  r="1.6"/>
+    <circle cx="410"  cy="48"  r="1.5"/>
+    <circle cx="1355" cy="42"  r="1.6"/>
+    <circle cx="1225" cy="90"  r="1.4"/>
+  </g>
+
+  <!-- === MOON HALO === -->
+  <circle cx="720" cy="118" r="110" fill="url(#moonHalo)"/>
+
+  <!-- === MOON === -->
+  <circle cx="720" cy="118" r="52" fill="url(#moonGrad)"/>
+  <!-- Subtle moon surface detail -->
+  <circle cx="700" cy="104" r="10"  fill="rgba(0,0,0,0.038)"/>
+  <circle cx="732" cy="128" r="6.5" fill="rgba(0,0,0,0.028)"/>
+  <circle cx="710" cy="138" r="8"   fill="rgba(0,0,0,0.030)"/>
+  <circle cx="740" cy="104" r="5"   fill="rgba(0,0,0,0.025)"/>
+
+  <!-- === WISPY CLOUDS === -->
+  <ellipse cx="575" cy="100" rx="70"  ry="16" fill="rgba(12,12,35,0.55)"/>
+  <ellipse cx="610" cy="92"  rx="45"  ry="10" fill="rgba(12,12,35,0.45)"/>
+  <ellipse cx="865" cy="108" rx="75"  ry="18" fill="rgba(12,12,35,0.55)"/>
+  <ellipse cx="835" cy="98"  rx="50"  ry="11" fill="rgba(12,12,35,0.45)"/>
+  <ellipse cx="475" cy="145" rx="55"  ry="12" fill="rgba(10,10,28,0.35)"/>
+  <ellipse cx="955" cy="140" rx="60"  ry="13" fill="rgba(10,10,28,0.35)"/>
+
+  <!-- === LEFT TREES === -->
+  <polygon points="0,430    40,220  80,430"   fill="#03030a"/>
+  <polygon points="35,430   70,250  105,430"  fill="#04040c"/>
+  <polygon points="80,430  115,235  150,430"  fill="#03030a"/>
+  <polygon points="130,430 162,265  194,430"  fill="#04040c"/>
+  <polygon points="175,430 205,285  235,430"  fill="#03030a"/>
+  <polygon points="215,430 245,298  275,430"  fill="#05050e"/>
+  <polygon points="248,430 275,310  302,430"  fill="#03030a"/>
+  <polygon points="278,430 305,320  332,430"  fill="#04040c"/>
+  <!-- Overlapping second layer (depth) -->
+  <polygon points="18,430   52,258  86,430"   fill="#04040c" opacity="0.75"/>
+  <polygon points="105,430 140,248  175,430"  fill="#03030a" opacity="0.75"/>
+  <polygon points="205,430 235,300  265,430"  fill="#04040c" opacity="0.75"/>
+
+  <!-- === RIGHT TREES === -->
+  <polygon points="1440,430 1400,220 1360,430" fill="#03030a"/>
+  <polygon points="1405,430 1370,250 1335,430" fill="#04040c"/>
+  <polygon points="1360,430 1325,235 1290,430" fill="#03030a"/>
+  <polygon points="1310,430 1278,265 1246,430" fill="#04040c"/>
+  <polygon points="1265,430 1235,285 1205,430" fill="#03030a"/>
+  <polygon points="1225,430 1195,298 1165,430" fill="#05050e"/>
+  <polygon points="1192,430 1165,310 1138,430" fill="#03030a"/>
+  <polygon points="1162,430 1135,320 1108,430" fill="#04040c"/>
+  <!-- Overlapping second layer -->
+  <polygon points="1422,430 1388,258 1354,430" fill="#04040c" opacity="0.75"/>
+  <polygon points="1335,430 1300,248 1265,430" fill="#03030a" opacity="0.75"/>
+  <polygon points="1235,430 1205,300 1175,430" fill="#04040c" opacity="0.75"/>
+
+  <!-- =================== CLOCKTOWER =================== -->
+
+  <!-- Tower lower body (main shaft) -->
+  <rect x="614" y="238" width="192" height="192" fill="#04040b"/>
+  <!-- Stone block texture lines -->
+  <g stroke="#0a0a1e" stroke-width="1" opacity="0.7">
+    <line x1="614" y1="262" x2="806" y2="262"/>
+    <line x1="614" y1="286" x2="806" y2="286"/>
+    <line x1="614" y1="310" x2="806" y2="310"/>
+    <line x1="614" y1="334" x2="806" y2="334"/>
+    <line x1="614" y1="358" x2="806" y2="358"/>
+    <line x1="614" y1="382" x2="806" y2="382"/>
+    <line x1="614" y1="406" x2="806" y2="406"/>
+    <!-- Vertical joint lines -->
+    <line x1="648" y1="238" x2="648" y2="430" opacity="0.4"/>
+    <line x1="682" y1="238" x2="682" y2="430" opacity="0.3"/>
+    <line x1="720" y1="238" x2="720" y2="430" opacity="0.4"/>
+    <line x1="758" y1="238" x2="758" y2="430" opacity="0.3"/>
+    <line x1="790" y1="238" x2="790" y2="430" opacity="0.4"/>
+  </g>
+
+  <!-- Upper clock section (slightly wider) -->
+  <rect x="604" y="118" width="212" height="140" fill="#050510"/>
+
+  <!-- Decorative cornices (ledges between sections) -->
+  <rect x="598" y="235" width="224" height="8"  fill="#060614"/>
+  <rect x="596" y="115" width="228" height="7"  fill="#070718"/>
+
+  <!-- Battlements atop upper section -->
+  <rect x="604" y="92"  width="26" height="30" fill="#050510"/>
+  <rect x="640" y="92"  width="26" height="30" fill="#050510"/>
+  <rect x="676" y="92"  width="26" height="30" fill="#050510"/>
+  <rect x="712" y="92"  width="26" height="30" fill="#050510"/>
+  <rect x="748" y="92"  width="26" height="30" fill="#050510"/>
+  <rect x="784" y="92"  width="26" height="30" fill="#050510"/>
+
+  <!-- Tower spire -->
+  <polygon points="720,22 650,97 790,97" fill="#030308"/>
+
+  <!-- ===== CLOCK FACE ===== -->
+  <!-- Outer amber glow ring -->
+  <circle cx="720" cy="205" r="60"  fill="rgba(212,175,55,0.045)"/>
+  <!-- Outer bezel -->
+  <circle cx="720" cy="205" r="55"  fill="#060618" stroke="#d4af37" stroke-width="2.8"/>
+  <!-- Inner decorative ring -->
+  <circle cx="720" cy="205" r="49"  fill="#07071c" stroke="#8b6e1e" stroke-width="1.2" opacity="0.75"/>
+
+  <!-- Hour tick marks -->
+  <g stroke="#d4af37" stroke-width="1.8" opacity="0.72">
+    <!-- 12 --> <line x1="720" y1="151" x2="720" y2="160"/>
+    <!-- 1  --> <line x1="747" y1="158" x2="743" y2="166"/>
+    <!-- 2  --> <line x1="768" y1="178" x2="762" y2="183"/>
+    <!-- 3  --> <line x1="774" y1="205" x2="765" y2="205"/>
+    <!-- 4  --> <line x1="768" y1="232" x2="762" y2="227"/>
+    <!-- 5  --> <line x1="747" y1="252" x2="743" y2="244"/>
+    <!-- 6  --> <line x1="720" y1="259" x2="720" y2="250"/>
+    <!-- 7  --> <line x1="693" y1="252" x2="697" y2="244"/>
+    <!-- 8  --> <line x1="672" y1="232" x2="678" y2="227"/>
+    <!-- 9  --> <line x1="666" y1="205" x2="675" y2="205"/>
+    <!-- 10 --> <line x1="672" y1="178" x2="678" y2="183"/>
+    <!-- 11 --> <line x1="693" y1="158" x2="697" y2="166"/>
+  </g>
+
+  <!-- Roman numerals at cardinal positions -->
+  <text x="720" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#d4af37" text-anchor="middle" opacity="0.92">XII</text>
+  <text x="762" y="209" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#d4af37" text-anchor="middle" opacity="0.92">III</text>
+  <text x="720" y="244" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#d4af37" text-anchor="middle" opacity="0.92">VI</text>
+  <text x="678" y="209" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" fill="#d4af37" text-anchor="middle" opacity="0.92">IX</text>
+
+  <!-- Clock hands -->
+  <!-- Hour hand (~10 o'clock position) -->
+  <line x1="720" y1="205" x2="697" y2="180" stroke="#d4af37"  stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Minute hand (~2 o'clock position) -->
+  <line x1="720" y1="205" x2="742" y2="169" stroke="#c8a030" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Center pivot -->
+  <circle cx="720" cy="205" r="4" fill="#d4af37"/>
+
+  <!-- ===== WINDOWS ===== -->
+  <!-- Upper flanking windows (gothic arch) -->
+  <!-- Left upper -->
+  <path d="M648 148 Q658 132 668 148 L668 172 L648 172 Z" fill="#0e0e2c"/>
+  <rect x="648" y="148" width="20" height="24" fill="#0e0e2c"/>
+  <!-- Right upper -->
+  <path d="M772 148 Q782 132 792 148 L792 172 L772 172 Z" fill="#0e0e2c"/>
+  <rect x="772" y="148" width="20" height="24" fill="#0e0e2c"/>
+
+  <!-- Window amber glow (upper) -->
+  <circle cx="658" cy="162" r="18" fill="url(#winGlow)" opacity="0.38"/>
+  <circle cx="782" cy="162" r="18" fill="url(#winGlow)" opacity="0.38"/>
+
+  <!-- Lower body windows (gothic arch, first row) -->
+  <!-- Left -->
+  <path d="M636 278 Q648 260 660 278 L660 308 L636 308 Z" fill="#0c0c26"/>
+  <!-- Right -->
+  <path d="M780 278 Q792 260 804 278 L804 308 L780 308 Z" fill="#0c0c26"/>
+
+  <!-- Window glow (lower, first row) -->
+  <circle cx="648" cy="292" r="20" fill="url(#winGlow)" opacity="0.28"/>
+  <circle cx="792" cy="292" r="20" fill="url(#winGlow)" opacity="0.28"/>
+
+  <!-- Lower body windows (second row) -->
+  <!-- Left -->
+  <path d="M636 340 Q648 322 660 340 L660 370 L636 370 Z" fill="#0b0b22"/>
+  <!-- Right -->
+  <path d="M780 340 Q792 322 804 340 L804 370 L780 370 Z" fill="#0b0b22"/>
+
+  <!-- Entrance door (gothic arch) -->
+  <rect x="698" y="368" width="44" height="62" fill="#080818"/>
+  <path d="M698 368 Q720 342 742 368 Z" fill="#080818"/>
+
+  <!-- ===== BATS ===== -->
+  <!-- Bat 1 (left of tower, mid-air) -->
+  <g transform="translate(528, 215)">
+    <ellipse cx="0" cy="0" rx="5" ry="3" fill="#03030a"/>
+    <path d="M-5 0 C-14 -10 -24 -7 -28  0 C-20 -4 -12 -1 -5 0 Z" fill="#03030a"/>
+    <path d="M 5 0 C 14 -10  24 -7  28  0 C 20 -4  12 -1  5 0 Z" fill="#03030a"/>
+  </g>
+  <!-- Bat 2 (right of tower) -->
+  <g transform="translate(912, 232)">
+    <ellipse cx="0" cy="0" rx="5" ry="3" fill="#03030a"/>
+    <path d="M-5 0 C-14 -10 -24 -7 -28  0 C-20 -4 -12 -1 -5 0 Z" fill="#03030a"/>
+    <path d="M 5 0 C 14 -10  24 -7  28  0 C 20 -4  12 -1  5 0 Z" fill="#03030a"/>
+  </g>
+  <!-- Bat 3 (small, farther left) -->
+  <g transform="translate(485, 190)">
+    <ellipse cx="0" cy="0" rx="3.5" ry="2" fill="#03030a"/>
+    <path d="M-3.5 0 C-10 -7 -17 -5 -20 0 C-14 -3 -8 -1 -3.5 0 Z" fill="#03030a"/>
+    <path d="M 3.5 0 C 10 -7  17 -5  20 0 C 14 -3  8 -1  3.5 0 Z" fill="#03030a"/>
+  </g>
+  <!-- Bat 4 (small, farther right) -->
+  <g transform="translate(958, 198)">
+    <ellipse cx="0" cy="0" rx="3.5" ry="2" fill="#03030a"/>
+    <path d="M-3.5 0 C-10 -7 -17 -5 -20 0 C-14 -3 -8 -1 -3.5 0 Z" fill="#03030a"/>
+    <path d="M 3.5 0 C 10 -7  17 -5  20 0 C 14 -3  8 -1  3.5 0 Z" fill="#03030a"/>
+  </g>
+
+  <!-- === FOREGROUND GROUND === -->
+  <path d="M0 430 C360 418 540 424 720 420 C900 416 1080 422 1440 410 L1440 480 L0 480 Z" fill="#02020a"/>
+
+  <!-- === MIST / BOTTOM FADE (blends into page bg) === -->
+  <rect x="0" y="340" width="1440" height="140" fill="url(#mistFade)"/>
+</svg>
