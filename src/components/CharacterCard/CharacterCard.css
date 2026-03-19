@@ -7,7 +7,7 @@
   cursor: pointer;
   border: 1px solid var(--border-subtle);
   transition: var(--transition-normal);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
   overflow: hidden;
 }
 
@@ -25,6 +25,7 @@
 .character-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-dim);
+  box-shadow: var(--shadow-sm);
 }
 
 .character-card.team-townsfolk::before { background: var(--team-townsfolk); opacity: 0.5; }
