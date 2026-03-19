@@ -12,7 +12,7 @@
 }
 
 .current-script-status .status-card {
-  background: rgba(12, 12, 26, 0.7);
+  background: rgba(8, 8, 16, 0.75);
   border: 1px solid var(--border-dim);
   border-radius: var(--radius-lg);
   padding: var(--spacing-md) var(--spacing-lg);
@@ -22,15 +22,20 @@
   text-align: center;
   gap: var(--spacing-xs);
   transition: var(--transition-normal);
+  border-top: 2px solid var(--accent-crimson);
+  box-shadow: var(--shadow-inner);
 }
 
 .current-script-status .status-card:hover {
-  border-color: var(--border-subtle);
-  background: rgba(12, 12, 26, 0.85);
+  border-color: var(--border-dim);
+  border-top-color: var(--accent-gold);
+  background: rgba(12, 12, 26, 0.9);
+  box-shadow: var(--shadow-sm), 0 0 15px rgba(212, 175, 55, 0.04);
 }
 
 .current-script-status .status-card.highlight {
   border-color: var(--accent-gold);
+  border-top-color: var(--accent-gold);
   background: rgba(212, 175, 55, 0.08);
 }
 
@@ -87,7 +92,7 @@
   align-items: center;
   gap: var(--spacing-md);
   padding: var(--spacing-md) var(--spacing-lg);
-  background: rgba(12, 12, 26, 0.5);
+  background: rgba(8, 8, 16, 0.6);
   border-radius: var(--radius-lg);
   text-align: left;
   border: 1px solid var(--border-dim);
@@ -103,19 +108,20 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: var(--accent-gold-dim);
+  background: linear-gradient(180deg, var(--accent-crimson), var(--accent-gold-dim));
   transition: var(--transition-normal);
 }
 
 .script-btn:hover {
   border-color: var(--border-gold);
-  background: rgba(212, 175, 55, 0.04);
+  background: rgba(212, 175, 55, 0.05);
   transform: translateX(4px);
 }
 
 .script-btn:hover::before {
-  background: var(--accent-gold);
-  box-shadow: 0 0 8px var(--accent-gold-glow);
+  background: linear-gradient(180deg, var(--team-demon), var(--accent-gold));
+  box-shadow: 0 0 10px var(--accent-gold-glow);
+  width: 4px;
 }
 
 .script-btn.active {
@@ -124,7 +130,7 @@
 }
 
 .script-btn.active::before {
-  background: var(--accent-gold);
+  background: linear-gradient(180deg, var(--accent-gold), var(--accent-gold-dim));
   width: 4px;
 }
 

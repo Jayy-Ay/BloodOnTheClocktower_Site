@@ -3,12 +3,13 @@
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(ellipse at 30% 0%, rgba(212, 175, 55, 0.04) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 100%, rgba(192, 57, 43, 0.03) 0%, transparent 40%),
-    linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-primary) 15%, var(--bg-secondary) 100%);
+    radial-gradient(ellipse at 30% 0%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 100%, rgba(139, 0, 0, 0.05) 0%, transparent 40%),
+    linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-primary) 10%, var(--bg-secondary) 100%);
   position: relative;
 }
 
+/* Atmospheric grid pattern */
 .app::before {
   content: '';
   position: fixed;
@@ -17,17 +18,27 @@
     repeating-linear-gradient(
       0deg,
       transparent,
-      transparent 50px,
-      rgba(212, 175, 55, 0.008) 50px,
-      rgba(212, 175, 55, 0.008) 51px
+      transparent 60px,
+      rgba(212, 175, 55, 0.012) 60px,
+      rgba(212, 175, 55, 0.012) 61px
     ),
     repeating-linear-gradient(
       90deg,
       transparent,
-      transparent 50px,
-      rgba(212, 175, 55, 0.008) 50px,
-      rgba(212, 175, 55, 0.008) 51px
+      transparent 60px,
+      rgba(212, 175, 55, 0.012) 60px,
+      rgba(212, 175, 55, 0.012) 61px
     );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Vignette overlay for gothic depth */
+.app::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -43,11 +54,11 @@
   max-width: 1400px;
   width: 100%;
   margin: 0 auto;
-  animation: fadeIn 0.4s ease;
+  animation: fadeIn 0.5s ease;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -58,7 +69,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   transition: var(--transition-normal);
   min-height: 42px;
   display: inline-flex;
@@ -73,9 +84,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%);
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
   transform: translateX(-100%);
-  transition: transform 0.6s ease;
+  transition: transform 0.5s ease;
 }
 
 .btn:hover::after {
@@ -83,10 +94,11 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-gold) 0%, #b8962e 50%, var(--accent-gold) 100%);
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #a8841e 50%, var(--accent-gold) 100%);
   background-size: 200% auto;
   color: var(--bg-primary);
-  box-shadow: var(--shadow-sm), 0 2px 8px rgba(212, 175, 55, 0.2);
+  box-shadow: var(--shadow-sm), 0 2px 12px rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(212, 175, 55, 0.5);
 }
 
 .btn-primary:hover {
@@ -109,19 +121,21 @@
 .btn-secondary:hover {
   border-color: var(--accent-gold);
   background: rgba(212, 175, 55, 0.08);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sm), 0 0 12px rgba(212, 175, 55, 0.08);
 }
 
 .btn-danger {
-  background: linear-gradient(135deg, var(--team-demon), #a93226);
-  color: white;
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(135deg, #8b0000, var(--team-demon), #8b0000);
+  background-size: 200% auto;
+  color: #ffd0c0;
+  box-shadow: var(--shadow-sm), 0 2px 12px rgba(139, 0, 0, 0.3);
+  border: 1px solid rgba(192, 57, 43, 0.4);
 }
 
 .btn-danger:hover {
-  background: linear-gradient(135deg, #e74c3c, var(--team-demon));
+  background-position: right center;
   transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), var(--shadow-crimson);
 }
 
 .btn-sm {
@@ -144,13 +158,25 @@
   padding: var(--spacing-xl);
   box-shadow: var(--shadow-md), var(--shadow-inner);
   border: 1px solid var(--border-dim);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
   transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
 }
 
 .card:hover {
   border-color: var(--border-gold);
-  box-shadow: var(--shadow-lg), var(--shadow-inner);
+  box-shadow: var(--shadow-lg), var(--shadow-inner), 0 0 40px rgba(212, 175, 55, 0.04);
 }
 
 /* Form styles */
@@ -162,7 +188,10 @@
   display: block;
   margin-bottom: var(--spacing-xs);
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
 }
 
 .form-input {
@@ -171,7 +200,7 @@
   min-height: 44px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-dim);
-  background: rgba(12, 12, 26, 0.6);
+  background: rgba(8, 8, 16, 0.7);
   color: var(--text-primary);
   transition: var(--transition-normal);
 }
@@ -179,8 +208,8 @@
 .form-input:focus {
   outline: none;
   border-color: var(--accent-gold);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15), 0 0 20px rgba(212, 175, 55, 0.05);
-  background: rgba(12, 12, 26, 0.8);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12), 0 0 20px rgba(212, 175, 55, 0.06);
+  background: rgba(8, 8, 16, 0.9);
 }
 
 .form-input::placeholder {
@@ -213,7 +242,8 @@
   padding-bottom: var(--spacing-md);
   border-bottom: none;
   position: relative;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
 }
 
 .section-title::after {
@@ -222,7 +252,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 1px;
   background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-dim), transparent);
 }
 
