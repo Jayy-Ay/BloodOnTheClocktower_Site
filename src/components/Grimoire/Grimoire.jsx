@@ -6,6 +6,9 @@ import { FaTimes } from 'react-icons/fa'
 import CharacterCard from '../CharacterCard/CharacterCard'
 import './Grimoire.css'
 
+const STATUS_COLOR_BORDER_OPACITY = '60'
+const STATUS_COLOR_BG_OPACITY = '18'
+
 const REMINDERS = [
   { id: 'dead', label: 'Dead', color: '#7f8c8d', icon: <GiSkullCrossedBones /> },
   { id: 'poisoned', label: 'Poisoned', color: '#8e44ad', icon: <GiPoisonBottle /> },
@@ -164,15 +167,31 @@ function Grimoire() {
                     )}
                     <span className="token-player-name">{player.name}</span>
                     
-                    {!player.isAlive && <div className="death-shroud"><GiSkullCrossedBones /></div>}
+                    {!player.isAlive && (
+                      <div className="death-shroud" title="Dead">
+                        <GiSkullCrossedBones />
+                      </div>
+                    )}
                     
                     {player.reminders.length > 0 && (
                       <div className="token-reminders">
-                        {player.reminders.slice(0, 3).map((r, i) => (
-                          <span key={i} className="mini-reminder" title={r}>
-                            {REMINDERS.find(rem => rem.label === r)?.icon || <GiPlainDagger />}
-                          </span>
-                        ))}
+                        {player.reminders.slice(0, 3).map((r, i) => {
+                          const reminderDef = REMINDERS.find(rem => rem.label === r)
+                          return (
+                            <span
+                              key={i}
+                              className="mini-reminder"
+                              title={r}
+                              style={{
+                                color: reminderDef?.color || 'inherit',
+                                borderColor: reminderDef?.color ? `${reminderDef.color}${STATUS_COLOR_BORDER_OPACITY}` : undefined,
+                                background: reminderDef?.color ? `${reminderDef.color}${STATUS_COLOR_BG_OPACITY}` : undefined,
+                              }}
+                            >
+                              {reminderDef?.icon || <GiPlainDagger />}
+                            </span>
+                          )
+                        })}
                         {player.reminders.length > 3 && (
                           <span className="mini-reminder more">+{player.reminders.length - 3}</span>
                         )}
@@ -265,8 +284,13 @@ function Grimoire() {
                         className="reminder-btn"
                         onClick={() => handleAddReminder(reminder.id)}
                         title={reminder.label}
+                        style={{
+                          color: reminder.color,
+                          borderColor: `${reminder.color}${STATUS_COLOR_BORDER_OPACITY}`,
+                        }}
                       >
-                        {reminder.icon}
+                        <span className="reminder-btn-icon">{reminder.icon}</span>
+                        <span className="reminder-btn-label">{reminder.label}</span>
                       </button>
                     ))}
                   </div>
@@ -287,11 +311,24 @@ function Grimoire() {
                   </div>
                   {selectedPlayer.reminders.length > 0 && (
                     <div className="active-reminders">
-                      {selectedPlayer.reminders.map((r, i) => (
-                        <span key={i} className="reminder-tag" onClick={() => handleRemoveReminder(i)}>
-                          {r} <FaTimes />
-                        </span>
-                      ))}
+                      {selectedPlayer.reminders.map((r, i) => {
+                        const reminderDef = REMINDERS.find(rem => rem.label === r)
+                        return (
+                          <span
+                            key={i}
+                            className="reminder-tag"
+                            onClick={() => handleRemoveReminder(i)}
+                            style={{
+                              color: reminderDef?.color || undefined,
+                              borderColor: reminderDef?.color ? `${reminderDef.color}${STATUS_COLOR_BORDER_OPACITY}` : undefined,
+                              background: reminderDef?.color ? `${reminderDef.color}${STATUS_COLOR_BG_OPACITY}` : undefined,
+                            }}
+                          >
+                            {reminderDef?.icon && <span className="reminder-tag-icon">{reminderDef.icon}</span>}
+                            {r} <FaTimes />
+                          </span>
+                        )
+                      })}
                     </div>
                   )}
                 </div>

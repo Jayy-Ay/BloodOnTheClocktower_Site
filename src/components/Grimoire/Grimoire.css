@@ -160,6 +160,8 @@
   top: -5px;
   right: -5px;
   font-size: 1.25rem;
+  color: var(--dead);
+  filter: drop-shadow(0 0 4px rgba(127, 140, 141, 0.6));
 }
 
 .token-reminders {
@@ -234,16 +236,31 @@
 }
 
 .reminder-btn {
-  width: 36px;
-  height: 36px;
+  min-width: 52px;
+  height: auto;
+  padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-md);
   background: rgba(12, 12, 26, 0.5);
   border: 1px solid var(--border-dim);
-  font-size: 1.1rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 2px;
   transition: var(--transition-normal);
+  cursor: pointer;
+}
+
+.reminder-btn-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.reminder-btn-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .reminder-btn:hover {
@@ -277,6 +294,15 @@
   cursor: pointer;
   transition: var(--transition-normal);
   border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.reminder-tag-icon {
+  font-size: 0.9rem;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .reminder-tag:hover {
