@@ -1,11 +1,14 @@
 import { useGame } from '../../context/GameContext'
-import { NavLink, Link } from 'react-router-dom'
-import { GiDrop, GiCastle, GiScrollUnfurled, GiAbacus, GiDramaMasks, GiSpellBook } from 'react-icons/gi'
+import { useAuth } from '../../context/AuthContext'
+import { NavLink, Link, useNavigate } from 'react-router-dom'
+import { GiDrop, GiCastle, GiScrollUnfurled, GiAbacus, GiDramaMasks, GiSpellBook, GiExitDoor } from 'react-icons/gi'
 import getIconComponent from '../../utils/getIconComponent'
 import './Header.css'
 
 function Header() {
   const { scriptName, scriptIcon } = useGame()
+  const { currentUser, logout } = useAuth()
+  const navigate = useNavigate()
 
   const navItems = [
     { to: '/', label: 'Home', icon: <GiCastle /> },
@@ -14,6 +17,11 @@ function Header() {
     { to: '/bag', label: 'Bag', icon: <GiDramaMasks /> },
     { to: '/grimoire', label: 'Grimoire', icon: <GiSpellBook /> },
   ]
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login', { replace: true })
+  }
 
   return (
     <header className="header">
@@ -35,7 +43,7 @@ function Header() {
         )}
         
         <nav className="header-nav">
-          {navItems.map(item => (
+          {currentUser && navItems.map(item => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -47,6 +55,32 @@ function Header() {
               <span className="nav-label">{item.label}</span>
             </NavLink>
           ))}
+
+          {currentUser ? (
+            <div className="header-user">
+              <span className="user-greeting">
+                <span className="user-avatar">{currentUser.username?.[0]?.toUpperCase() ?? '?'}</span>
+                <span className="user-name">{currentUser.username}</span>
+              </span>
+              <button
+                className="logout-btn"
+                onClick={handleLogout}
+                title="Sign out"
+              >
+                <span className="nav-icon"><GiExitDoor /></span>
+                <span className="nav-label">Logout</span>
+              </button>
+            </div>
+          ) : (
+            <div className="header-auth-links">
+              <Link to="/login" className="nav-btn">
+                <span className="nav-label">Sign In</span>
+              </Link>
+              <Link to="/register" className="nav-btn nav-btn-register">
+                <span className="nav-label">Register</span>
+              </Link>
+            </div>
+          )}
         </nav>
       </div>
     </header>
