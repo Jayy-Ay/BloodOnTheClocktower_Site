@@ -43,11 +43,13 @@ function Home() {
   return (
     <div className="home">
       <div className="home-hero">
-        <div className="hero-icon"><GiDrop /></div>
-        <h1 className="hero-title">Welcome, Storyteller</h1>
-        <p className="hero-subtitle">
-          Your digital grimoire for Blood on the Clocktower
-        </p>
+        <div className="home-hero-content">
+          <div className="hero-icon"><GiDrop /></div>
+          <h1 className="hero-title">Welcome, Storyteller</h1>
+          <p className="hero-subtitle">
+            Your digital grimoire for Blood on the Clocktower
+          </p>
+        </div>
       </div>
 
       {script && (
