@@ -1,0 +1,6 @@
+/* Register-specific overrides (shared styles come from Login.css) */
+.password-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}

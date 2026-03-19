@@ -5,6 +5,9 @@ import ScriptLoader from './components/ScriptLoader/ScriptLoader'
 import SetupCalculator from './components/SetupCalculator/SetupCalculator'
 import CharacterBag from './components/CharacterBag/CharacterBag'
 import Grimoire from './components/Grimoire/Grimoire'
+import Login from './components/Login/Login'
+import Register from './components/Register/Register'
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute'
 import './App.css'
 
 function App() {
@@ -13,11 +16,13 @@ function App() {
       <Header />
       <main className="main-content">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/script" element={<ScriptLoader />} />
-          <Route path="/calculator" element={<SetupCalculator />} />
-          <Route path="/bag" element={<CharacterBag />} />
-          <Route path="/grimoire" element={<Grimoire />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+          <Route path="/script" element={<ProtectedRoute><ScriptLoader /></ProtectedRoute>} />
+          <Route path="/calculator" element={<ProtectedRoute><SetupCalculator /></ProtectedRoute>} />
+          <Route path="/bag" element={<ProtectedRoute><CharacterBag /></ProtectedRoute>} />
+          <Route path="/grimoire" element={<ProtectedRoute><Grimoire /></ProtectedRoute>} />
         </Routes>
       </main>
     </div>
